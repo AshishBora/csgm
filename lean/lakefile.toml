@@ -1,0 +1,6 @@
+name = "CSGM"
+version = "0.1.0"
+defaultTargets = ["CSGM"]
+
+[[lean_lib]]
+name = "CSGM"

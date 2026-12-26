@@ -110,3 +110,20 @@ The following are the supported experiments and example commands to run the demo
 ---
 For a complete list of images not used while training on celebA, see [here](https://www.cs.utexas.edu/~ashishb/csgm/celebA_unused.txt).
 
+
+## Lean 4 Formalization
+
+A zero-dependency Lean 4 (`leanprover/lean4:v4.23.0`) formalization of the paper's theoretical results is included in [`lean/`](lean/):
+
+- **Scope:** 10 self-contained modules (`CSGM/*.lean`) and 21 audited headline declarations covering Definitions 1–2 (S-REC, subgamma), **Theorems 1.1–1.2** (exact recovery constants `6, 3, 2` and `6, 3, 2, 2`), **Lemmas 4.1–4.3** (Lipschitz S-REC, ReLU/piecewise-linear S-REC, S-REC-to-recovery), and **Lemmas 8.1–8.5** (pairwise distance bound, chaining projection bound, full geometric hyperplane arrangement bound, Lipschitz composition, and $d$-layer neural network Lipschitz bound), with concrete zero-axiom Dedekind reals witnessing non-vacuity.
+- **Verification:** Builds with 0 errors, 0 warnings, 0 `sorry`s, and standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+- **Documentation & Index:** See [`lean/README.md`](lean/README.md) for the complete paper-to-Lean mapping table and [`lean/Statements.lean`](lean/Statements.lean) for the headline theorem index and `#print axioms` audit.
+
+To build and verify locally:
+```shell
+cd lean
+lake build
+lake env lean Statements.lean
+```
+
+
