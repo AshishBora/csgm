@@ -86,7 +86,7 @@ open CSGM
 
 section NonVacuityWitnesses
 
-private def idMat (n : Nat) : Mat CSGM.Real n n :=
+private noncomputable def idMat (n : Nat) : Mat CSGM.Real n n :=
   fun i j => if i = j then 1 else 0
 
 private theorem matVec_idMat {n : Nat} (x : Vec CSGM.Real n) : matVec (idMat n) x = x := by
@@ -105,7 +105,7 @@ private theorem idMat_hasOSE {n d₀ : Nat} :
       (fun _ => idMat n) d₀ ((1 : CSGM.Real) / (5 : CSGM.Real)) 0 := by
   intro B
   rw [OrderedField.sub_zero]
-  show (1 : CSGM.Real) ≤ if ∀ v : Vec CSGM.Real n, inSpan B v →
+  show (1 : CSGM.Real) ≤ open Classical in if ∀ v : Vec CSGM.Real n, inSpan B v →
       (1 - (1 : CSGM.Real) / (5 : CSGM.Real)) * norm v ≤ norm (matVec (idMat n) v) then 1 else 0
   rw [if_pos]
   · exact OrderedField.le_refl 1
@@ -126,7 +126,7 @@ private theorem idMat_hasNormUpper {n : Nat} :
     HasNormUpperBound (ProbSpace.pointMass (R := CSGM.Real) ()) (fun _ => idMat n) 0 := by
   intro x
   rw [OrderedField.sub_zero]
-  show (1 : CSGM.Real) ≤ if norm (matVec (idMat n) x) ≤ (2 : CSGM.Real) * norm x then 1 else 0
+  show (1 : CSGM.Real) ≤ open Classical in if norm (matVec (idMat n) x) ≤ (2 : CSGM.Real) * norm x then 1 else 0
   rw [if_pos]
   · exact OrderedField.le_refl 1
   · rw [matVec_idMat]
