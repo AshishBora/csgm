@@ -31,6 +31,15 @@ Zero-dependency Lean 4 (`leanprover/lean4:v4.23.0`) formalization of the theoret
 | **Theorem 1.1** (Sec. 1, p. 2) | ReLU / piecewise-linear network recovery: $\|G(\hat z) - x^*\|_2 \le 6\|G(z^*) - x^*\|_2 + 3\|\eta\|_2 + 2\varepsilon$ | `theorem_1_1_relu_recovery`, `theorem_1_1_end_to_end` | `CSGM/ReLU.lean` | Wired from Lemma 4.2 + Lemma 4.3 at $\gamma = 4/5$ |
 | **Theorem 1.2** (Sec. 1, p. 2) | $L$-Lipschitz generator recovery: $\|G(\hat z) - x^*\|_2 \le 6\|G(z^*) - x^*\|_2 + 3\|\eta\|_2 + 2\varepsilon + 2\delta$ | `theorem_1_2_lipschitz_recovery`, `theorem_1_2_end_to_end` | `CSGM/Lipschitz.lean` | Wired from Lemma 4.1 + Lemma 4.3 at $\gamma = 4/5$ |
 
+## Cross-Area Bridges (Theorems A–D)
+
+| Bridge | Mathematical Result | Lean Declaration(s) | Module | Proof Status |
+|---|---|---|---|---|
+| **Theorem A** (Tropical Geometry) | Vector-valued tropical rational maps $G = f - g$ covered by $\le \mathrm{arrangementBound}(M, k) \le (M+1)^k$ affine $k$-subspaces; Tropical S-REC & exact $(6, 3, 2)$ recovery | `tropical_piecewise_affine`, `theorem_A_tropical_srec`, `theorem_A_tropical_recovery` | `CSGM/Tropical.lean` | Unconditional geometry + explicit OSE/norm bridge |
+| **Theorem B** (Matroid-Rank Arrangements) | Rank-factored layers $W_\ell = U_\ell V_\ell$ (rank $r_\ell \le k$) reduce region bound to $\prod_\ell \mathrm{arrangementBound}(c_\ell, r_\ell)$; exact rank-1 identity $f(c,1) = c+1$ & exponential $(c+1)^{(k-1)d}$ separation | `arrangementBound_one`, `rank_one_exponential_separation`, `rank_factored_hyperplane_arrangement`, `rank_plnet_piecewise_affine`, `theorem_B_matroid_rank_srec`, `theorem_B_matroid_rank_recovery` | `CSGM/MatroidRank.lean` | Unconditional geometry + explicit OSE/norm bridge |
+| **Theorem C** (Graphic Arrangements & Acyclic Orientations) | Realizable strict sign patterns of graphic arrangements $\mathcal{A}_\Gamma$ are acyclic orientations (Stanley 1973); unconditional $k!$ permutation cover & graphic-layer S-REC / recovery | `graphic_strict_cell_acyclic`, `graphic_arrangement_factorial_cover`, `graphic_layer_piecewise_affine`, `theorem_C_graphic_srec`, `theorem_C_graphic_recovery` | `CSGM/Graphic.lean` | Unconditional combinatorics + explicit OSE/norm bridge |
+| **Theorem D** (Coding Theory & Dimension Barrier) | S-REC preserves $r$-separated Euclidean codes; zero-slack S-REC on a linearly independent affine $k$-subspace forces $m \ge k$; operator-norm perturbation stability | `srec_packing_transfer`, `linIndep_le_dim`, `theorem_D_srec_dim_lower_bound`, `srec_perturbation_stability` | `CSGM/CodingBarrier.lean` | Unconditional |
+
 ## Unconditional Proofs vs. Explicit Probabilistic Bridge Hypotheses
 
 In the paper (Section 1, p. 2), the authors note that the Gaussian matrix assumption is used *only* through standard distributional Johnson–Lindenstrauss, operator-norm, and oblivious subspace embedding concentration bounds. Rather than asserting these as global Lean `axiom`s, we make them **explicit, non-vacuous theorem hypotheses** in `CSGM/Prob.lean`:
@@ -66,8 +75,12 @@ In the paper (Section 1, p. 2), the authors note that the Gaussian matrix assump
 - `CSGM/ReLU.lean` — 2-piece piecewise-linear activations (`relu`, `leakyRelu`), `PLNet`, union of affine subspaces, Lemma 4.2, and Theorem 1.1 (including end-to-end wiring)
 - `CSGM/Rat.lean` — Zero-dependency exact rationals `CSGM.Q` (`OrderedField`)
 - `CSGM/Real.lean` — Zero-dependency Dedekind reals `CSGM.Real` (`SqrtField`)
-- `CSGM.lean` — Root library re-exporting all modules
-- `Statements.lean` — Headline theorem index, concrete `CSGM.Real` instantiations, and `#print axioms` audit
+- `CSGM/Tropical.lean` — Theorem A: tropical polynomials, tropical rational maps, normal-fan pairwise-comparison bound, Tropical S-REC & recovery
+- `CSGM/MatroidRank.lean` — Theorem B: rank-factored hyperplane arrangements, bottleneck/LoRA `RankPLNet`, exact rank-1 separation, Matroid-Rank S-REC & recovery
+- `CSGM/Graphic.lean` — Theorem C: graphic arrangements, acyclic orientations, unconditional $k!$ permutation cover, Graphic-Layer S-REC & recovery
+- `CSGM/CodingBarrier.lean` — Theorem D: Euclidean code/packing transfer, unconditional $m \ge k$ dimension barrier via Gaussian elimination, S-REC perturbation stability
+- `CSGM.lean` — Root library re-exporting all 14 modules
+- `Statements.lean` — Headline theorem index, non-vacuity witness `example`s over `CSGM.Real`, and `#print axioms` audit
 
 ## Build & Verification
 
